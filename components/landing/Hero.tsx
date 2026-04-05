@@ -20,7 +20,6 @@ export function Hero() {
   const h = site.hero
   return (
     <section className="hero" aria-labelledby="hero-heading">
-      <div className="hero-grid" aria-hidden />
       <div className="hero-content">
         <FadeIn staggerIndex={0}>
           <div className="hero-label">{h.label}</div>
