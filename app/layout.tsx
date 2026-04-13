@@ -56,19 +56,87 @@ export const metadata: Metadata = {
   },
 }
 
-const jsonLd = {
+const orgJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
+  '@type': 'ProfessionalService',
   name: site.brand.name,
   url: site.seo.url,
   email: site.ctaSection.email,
   description: site.seo.description,
-  areaServed: ['DE', 'BA', 'IT', 'US'],
-  knowsAbout: ['AI consulting', 'Business process automation', 'Data analytics', 'AI integration'],
-  location: [
-    { '@type': 'Place', name: 'Frankfurt, Deutschland' },
-    { '@type': 'Place', name: 'Sarajevo, Bosna i Hercegovina' },
+  areaServed: [
+    { '@type': 'Country', name: 'Deutschland' },
+    { '@type': 'Country', name: 'Bosna i Hercegovina' },
+    { '@type': 'Country', name: 'Italia' },
+    { '@type': 'Country', name: 'United States' },
   ],
+  knowsAbout: [
+    'AI Consulting',
+    'Business Process Automation',
+    'Data Analytics',
+    'AI Integration',
+    'Machine Learning',
+    'Web Scraping',
+    'Business Intelligence',
+  ],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'AI Konsalting Usluge',
+    itemListElement: [
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Automatizacija poslovnih procesa',
+          description:
+            'Automatizacija repetitivnih ručnih procesa — praćenje cijena, izvještaji, prikupljanje podataka.',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'AI integracije',
+          description:
+            'Uvođenje AI rješenja za odgovaranje na upite, pretragu dokumenata i obradu podataka.',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Analitika i izvještavanje',
+          description:
+            'Dashboardi i analize koji pretvaraju sirove podatke u poslovne odluke.',
+        },
+      },
+    ],
+  },
+  location: [
+    {
+      '@type': 'Place',
+      name: 'Frankfurt, Deutschland',
+      address: { '@type': 'PostalAddress', addressLocality: 'Frankfurt', addressCountry: 'DE' },
+    },
+    {
+      '@type': 'Place',
+      name: 'Sarajevo, Bosna i Hercegovina',
+      address: { '@type': 'PostalAddress', addressLocality: 'Sarajevo', addressCountry: 'BA' },
+    },
+  ],
+}
+
+const websiteJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: site.brand.name,
+  url: site.seo.url,
+  description: site.seo.description,
+  inLanguage: 'bs',
+  publisher: {
+    '@type': 'Organization',
+    name: site.brand.name,
+    url: site.seo.url,
+  },
 }
 
 export default function RootLayout({
@@ -79,9 +147,17 @@ export default function RootLayout({
   return (
     <html lang={site.lang} suppressHydrationWarning>
       <head>
+        <meta name="geo.region" content="DE-HE" />
+        <meta name="geo.placename" content="Frankfurt am Main" />
+        <meta name="geo.position" content="50.1109;8.6821" />
+        <meta name="ICBM" content="50.1109, 8.6821" />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
       </head>
       {/* Grammarly i druge ekstenzije dodaju atribute na body — bez ovoga React prijavljuje hydration mismatch */}

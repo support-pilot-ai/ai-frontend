@@ -7,6 +7,8 @@ import { ServicesSection } from '@/components/landing/ServicesSection'
 import { SiteFooter } from '@/components/landing/SiteFooter'
 import { SiteNav } from '@/components/landing/SiteNav'
 import { TeamSection } from '@/components/landing/TeamSection'
+import { FaqSection } from '@/components/landing/FaqSection'
+import { BlogPreviewSection } from '@/components/landing/BlogPreviewSection'
 
 export default function HomePage() {
   return (
@@ -19,6 +21,8 @@ export default function HomePage() {
         <ProcessSection />
         <ProjectsSection />
         <TeamSection />
+        <BlogPreviewSection />
+        <FaqSection />
         <CtaSection />
       </main>
       <SiteFooter />

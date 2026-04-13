@@ -28,6 +28,14 @@ export const site = {
       'Bosna i Hercegovina',
       'Njemačka',
       'AInžinjering',
+      'vještačka inteligencija za biznis',
+      'digitalna transformacija',
+      'AI konsultant',
+      'automatizacija podataka',
+      'poslovni procesi automatizacija',
+      'AI konsalting Frankfurt',
+      'AI konsalting Sarajevo',
+      'AI savjetovanje BiH',
     ],
   },
 
@@ -35,6 +43,7 @@ export const site = {
     { label: 'Šta radimo', href: '/#usluge' },
     { label: 'Projekti', href: '/#projekti' },
     { label: 'Ko smo', href: '/#tim' },
+    { label: 'Blog', href: '/blog' },
   ],
 
   navCta: { label: 'Zakaži razgovor', href: '/#kontakt' },
@@ -221,6 +230,38 @@ export const site = {
     formError: 'Slanje nije uspjelo. Pokušajte ponovo ili pišite na email.',
     formErrorConfig:
       'Forma još nije povezana s email servisom. Provjerite postavke na serveru (vidi .env.example).',
+  },
+
+  faqSection: {
+    id: 'faq',
+    tag: 'Česta pitanja',
+    title: 'Odgovori na najčešća pitanja',
+    items: [
+      {
+        q: 'Šta tačno radite i čime se bavite?',
+        a: 'Pomažemo malim i srednjim kompanijama da automatizuju repetitivne poslovne procese i uvedu AI tamo gdje stvarno ima smisla. To uključuje automatizaciju prikupljanja i obrade podataka, AI integracije u interne procese, i poslovnu analitiku. Fokusirani smo na konkretne, mjerljive rezultate — ne na prezentacije.',
+      },
+      {
+        q: 'Koje poslovne procese mogu automatizovati?',
+        a: 'Najčešći kandidati su: praćenje cijena i konkurencije, generisanje i osvježavanje izvještaja, obrada ulaznih upita i emailova, prikupljanje podataka s weba i dokumenata, te zakazivanje i koordinacija. Ako nešto radite ručno, a ponavlja se svakodnevno ili sedmično — vjerovatno se može automatizovati.',
+      },
+      {
+        q: 'Koliko košta uvođenje AI ili automatizacije?',
+        a: 'Cijena zavisi od kompleksnosti projekta. Jednokratna automatizacija jednog procesa često košta znatno manje nego što se pretpostavlja. Svaki projekat dobija jasnu ponudu s fiksnom cijenom prije početka rada — bez iznenađenja. Besplatan uvodni razgovor ne obavezuje ni na šta.',
+      },
+      {
+        q: 'Da li je AI prikladan za mala i srednja preduzeća?',
+        a: 'Da — i upravo su MSP-ovi oni koji često mogu najviše profitirati jer su procesi jednostavniji i brže se implementiraju promjene. Važno je odabrati prave procese i ne pretjerivati s kompleksnošću. Ako AI nije pravo rješenje za vaš problem, reći ćemo vam to direktno.',
+      },
+      {
+        q: 'Kako dugo traje implementacija?',
+        a: 'Većina naših projekata traje 2–6 sedmica od prvog razgovora do isporuke. Radimo u malim koracima s jasnim ishodima na svakom. Ne čekate månecima na rezultate.',
+      },
+      {
+        q: 'Gdje ste locirani i s kim radite?',
+        a: 'Tim je baziran u Frankfurtu i Sarajevu. Radili smo s kompanijama u Njemačkoj, Bosni i Hercegovini, Italiji i SAD-u. Saradnja je moguća u potpunosti online, a za klijente u regionu i osobno.',
+      },
+    ],
   },
 
   footer: {
