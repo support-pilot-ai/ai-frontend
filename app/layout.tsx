@@ -63,6 +63,11 @@ const orgJsonLd = {
   url: site.seo.url,
   email: site.ctaSection.email,
   description: site.seo.description,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Frankfurt am Main',
+    addressCountry: 'DE',
+  },
   areaServed: [
     { '@type': 'Country', name: 'Deutschland' },
     { '@type': 'Country', name: 'Bosna i Hercegovina' },
@@ -111,18 +116,19 @@ const orgJsonLd = {
       },
     ],
   },
-  location: [
-    {
-      '@type': 'Place',
-      name: 'Frankfurt, Deutschland',
-      address: { '@type': 'PostalAddress', addressLocality: 'Frankfurt', addressCountry: 'DE' },
+}
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: site.faqSection.items.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
     },
-    {
-      '@type': 'Place',
-      name: 'Sarajevo, Bosna i Hercegovina',
-      address: { '@type': 'PostalAddress', addressLocality: 'Sarajevo', addressCountry: 'BA' },
-    },
-  ],
+  })),
 }
 
 const websiteJsonLd = {
@@ -158,6 +164,10 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
         />
       </head>
       {/* Grammarly i druge ekstenzije dodaju atribute na body — bez ovoga React prijavljuje hydration mismatch */}
